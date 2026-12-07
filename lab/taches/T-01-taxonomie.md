@@ -19,9 +19,9 @@ Quelles familles d'anomalies DeepAudit doit-il chercher, et comment fixer la gra
 ## Pistes
 
 - classifications de défauts publiées (IEEE 1044, Orthogonal Defect Classification d'IBM), catégories de SonarQube, CWE pour la partie sécurité ;
-- partir des trois familles du brief et voir ce qui manque.
+- partir des 14 familles du brief : les confirmer, les compléter, les fusionner si besoin.
 
 ## Fini quand
 
-- chaque besoin du brief entre dans une famille ;
+- chaque besoin du lab entre dans une famille ;
 - l'échelle de gravité tient en 5 lignes.

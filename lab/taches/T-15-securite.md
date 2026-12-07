@@ -1,27 +1,28 @@
-# T-15 · Quelle place pour la sécurité ?
+# T-15 · Contrôles de sécurité : lesquels et comment
 
 - **Statut** : libre
 - **Preneur** : —
-- **Priorité** : normale
-- **Besoins liés** : à créer selon la réponse
+- **Priorité** : haute
+- **Besoins liés** : B-dr-spook-securite
 - **Profil** : notions de sécurité web
 
 ## La question
 
-Le brief ne parle pas de sécurité. DeepAudit doit-il vérifier les bases (secrets commités, dépendances vulnérables, injections évidentes) ou laisser ça à des outils dédiés ?
+La sécurité est dans le périmètre. Quels contrôles DeepAudit fait-il, dans quel ordre, avec quels outils s'ils sont installés et quelle méthode à la main sinon ?
 
 ## À livrer
 
 `sources/T-15-<pseudo>.md` (modèle `sources/_modele.md`), avec :
-- les contrôles de sécurité les moins chers et les plus utiles, avec un outil pour chacun ;
-- ce qui ferait double emploi avec les outils existants (lien avec T-14) ;
-- une recommandation argumentée, puis un besoin `B-<pseudo>-securite.md` si tu recommandes de l'inclure.
+- une liste de contrôles classés par gravité : secrets commités, injections (SQL, commandes, templates), contrôle d'accès manquant sur une route (lire la donnée d'un autre), validation seulement côté client, upload de fichiers, CORS, debug en production, cookies et sessions ;
+- pour chacun : quoi chercher dans le code, l'outil qui aide, les faux positifs ;
+- ce qu'on laisse aux outils spécialisés (lien avec T-14).
 
 ## Pistes
 
-- détection de secrets (gitleaks…), audit de dépendances (npm audit, pip-audit…) ;
-- OWASP Top 10.
+- OWASP Top 10 et OWASP ASVS ;
+- détection de secrets (gitleaks, trufflehog), Semgrep.
 
 ## Fini quand
 
-- recommandation écrite, avec les arguments pour et contre.
+- au moins 10 contrôles, chacun avec sa recette ;
+- le contrôle d'accès route par route est décrit pas à pas.
