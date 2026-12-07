@@ -8,6 +8,8 @@
 
 ## Contribuer
 
+![Comment marche le lab DeepAudit](docs/comment-marche-le-lab-deepaudit.png)
+
 Tout se passe dans [`lab/`](lab/). Lis [`lab/CONTRIBUER.md`](lab/CONTRIBUER.md) (2 minutes), choisis une tâche libre dans [`lab/taches/`](lab/taches/), et c'est parti.
 
 Pour voir où on en est :

@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "title": "Comment marche le lab DeepAudit",
+  "subtitle": "Chacun ajoute sa part, personne ne bloque personne.",
+  "layout": "decision",
+  "palette": "ocean",
+  "secondary_label": "Retour en arrière",
+  "roles": {
+    "owner": {"label": "Porteur", "color": "c1"},
+    "contrib": {"label": "Contributeur", "color": "c2"},
+    "launch": {"label": "Création du skill", "color": "c3"}
+  },
+  "nodes": [
+    {"id": "open", "title": "Le porteur ouvre le lab", "detail": "brief, besoins et tâches de recherche", "icon": "flask-conical", "role": "owner", "pos": [0, 0]},
+    {"id": "read", "title": "Lire le guide", "detail": "2 minutes : on ajoute, on ne bloque jamais", "icon": "book-open", "role": "contrib", "pos": [0, 1]},
+    {"id": "need", "title": "Ajouter un besoin", "detail": "même en doublon : trié à la fin", "icon": "sticky-note-plus", "role": "contrib", "pos": [1.3, 1]},
+    {"id": "take", "title": "Prendre une tâche libre", "detail": "son pseudo dans la fiche, push tout de suite", "icon": "hand-grab", "role": "contrib", "pos": [0, 2]},
+    {"id": "taken", "title": "Déjà prise ?", "icon": "circle-help", "shape": "decision", "role": "contrib", "pos": [0, 3.4]},
+    {"id": "search", "title": "Chercher, tester, noter", "detail": "un fait, sa source", "icon": "search", "role": "contrib", "pos": [0, 4.8]},
+    {"id": "deliver", "title": "Livrer et marquer fait", "detail": "une source ou un projet piégé", "icon": "package", "role": "contrib", "pos": [0, 5.8]},
+    {"id": "ready", "title": "Lab prêt ?", "icon": "list-checks", "shape": "decision", "role": "launch", "pos": [0, 7.2]},
+    {"id": "launch", "title": "Lancer agent-skill-hunter", "detail": "profondeur Maître, sur tout le lab", "icon": "rocket", "role": "launch", "pos": [0, 8.6]},
+    {"id": "skill", "title": "Skill DeepAudit testé", "detail": "vérifié sur les cas piégés, puis publié", "icon": "badge-check", "shape": "result", "role": "launch", "pos": [0, 9.6]}
+  ],
+  "links": [
+    {"from": "open", "to": "read"},
+    {"from": "read", "to": "need", "label": "ou"},
+    {"from": "read", "to": "take"},
+    {"from": "take", "to": "taken"},
+    {"from": "taken", "to": "search", "label": "Non"},
+    {"from": "taken", "to": "take", "label": "Oui : une autre", "route": "around_left", "secondary": true},
+    {"from": "search", "to": "deliver"},
+    {"from": "deliver", "to": "ready"},
+    {"from": "ready", "to": "launch", "label": "Oui"},
+    {"from": "ready", "to": "take", "label": "Non : tâches restantes", "route": "around_right", "secondary": true},
+    {"from": "launch", "to": "skill"}
+  ]
+}
