@@ -1,7 +1,7 @@
 # T-15 · Contrôles de sécurité : lesquels et comment
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-securite
 - **Profil** : notions de sécurité web
