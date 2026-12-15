@@ -1,7 +1,7 @@
 # T-32 · Cas de test : sécurité et concurrence
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-securite, B-dr-spook-concurrence
 - **Profil** : développeur back-end

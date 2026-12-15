@@ -107,7 +107,10 @@ Chaque besoin du lab (`B-dr-spook-*.md`) entre soit directement dans une des 14 
 ## Ce que j'ai testé moi-même
 
 - Vérification systématique des 25 fichiers présents dans `lab/besoins/B-*.md` au 2026-12-15 pour contrôler que chacun dispose d'un rattachement explicite dans la taxonomie sans chevauchement.
-- Aucun audit d'exécution sur projet réel à ce stade (les cas de test `lab/cas/` ne sont pas encore créés).
+- Mise à l'épreuve de la taxonomie et de l'échelle de gravité sur le cas de test `lab/cas/Adama_traore-securite/` (`T-32`, 7 anomalies réelles + 3 pièges à faux positif) :
+  - Chaque anomalie se classe sans ambiguïté dans une seule famille (`F5 Sécurité` pour les 2 IDOR, les secrets en dur, la SQLi et le `DEBUG_TRACEBACK` exposé ; `F2 Concurrence et intégrité` pour la race condition de double paiement ; `F11 Code mort` pour `legacy_export_csv`).
+  - L'échelle à 4 niveaux sépare nettement `Critique` (IDOR, secrets HMAC, SQLi, double paiement), `Majeure` (`DEBUG_TRACEBACK` exposant les stack traces sans perte directe de données) et `Nettoyage` (fonction morte).
+  - La séparation *gravité / confiance* évite de rétrograder `DEBUG_TRACEBACK` ou de surclasser les pièges sains (`/summary` filtré via helper `db.get_invoice_for_owner`, `/cancel` atomique via `rowcount`).
 
 ## Doutes et limites
 

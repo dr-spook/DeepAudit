@@ -164,6 +164,8 @@ Essai exécuté le 2026-12-15 sur un jeu d'essai local de 3 fichiers (Python/Fla
    - **Rate 5 anomalies graves** présentes dans le jeu d'essai : l'IDOR sur `/factures/<int:fid>`, `app.config["DEBUG"] = True`, `cors({ origin: "*", credentials: true })`, le cookie non sécurisé et `move_uploaded_file` sans assainissement.
 4. **`grep -rnE`** avec les motifs ci-dessus :
    - Attrape immédiatement les anomalies ratées par Semgrep (`DEBUG`, `cors(`, `res.cookie(`, `move_uploaded_file`, `JWT_SECRET`), confirmant la complémentarité indispensable de l'audit manuel.
+5. **Validation complémentaire sur le cas réel `lab/cas/Adama_traore-securite/` (`T-32`, API Python stdlib `http.server` + `sqlite3`)** :
+   - `semgrep scan --no-git-ignore --config p/owasp-top-ten ... --metrics=off` (153 règles sur 9 fichiers) et `gitleaks dir` remontent **0 alerte**, alors que le projet contient 2 IDOR, 1 SQLi par f-string dans un handler dédié, 2 secrets `CLE_FACTICE_...` en dur, `DEBUG_TRACEBACK = True` et 1 double paiement concurrent (tous vérifiés exploitables en test d'intégration). Cela confirme que sur une stack sans framework connu (ou stdlib), les outils automatiques sont aveugles et seule la méthode manuelle + `grep` + lecture route par route fonctionne.
 
 ## Doutes et limites
 
