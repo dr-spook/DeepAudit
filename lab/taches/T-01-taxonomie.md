@@ -1,7 +1,7 @@
 # T-01 · Classer les anomalies et leur gravité
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : haute
 - **Besoins liés** : tous
 - **Profil** : débutant ok
