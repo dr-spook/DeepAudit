@@ -1,7 +1,7 @@
 # T-16 · Cas de test : le bug de la puissance souscrite
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-logique-metier
 - **Profil** : le porteur décrit le bug, n'importe qui peut le coder

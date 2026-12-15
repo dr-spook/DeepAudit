@@ -153,8 +153,8 @@ Avant d'exécuter quoi que ce soit, un bug de donnée ignorée est presque toujo
 
 ### 3. Motifs `grep` rapides de repérage
 
-- **Copies à la création / champs parallèles** : `grep -rnE '(initial_|cached_|snapshot_|old_|legacy_)' .`
-- **Valeurs par défaut dangereuses sur nombres** : `grep -rnE '(\b(rate|price|amount|discount|power|tax|qty)\w*\s*(or|\|\|)\s*[0-9])' .`
+- **Copies à la création / champs parallèles** : `grep -rnE '((initial|cached|snapshot|old|legacy)[A-Z_]|Cache\b)' .`
+- **Valeurs par défaut dangereuses sur nombres** : `grep -rnE '(\b(rate|price|amount|discount|power|tax|qty)\w*\s*(or|\|\|)\s*([0-9]|DEFAULT_|[A-Z_]+))' .`
 - **Dates du jour dans un calcul / `.first()` sans tri** : `grep -rnE '(today\(\)|now\(\)|new Date\(\)|\.first\(\)|\.fetchone\(\))' .`
 
 ## Ce que j'ai testé moi-même
@@ -164,6 +164,9 @@ Avant d'exécuter quoi que ce soit, un bug de donnée ignorée est presque toujo
     1. `power_kva` : écrit dans `contract_service.py:16` (`update_subscribed_power`), lu seulement dans `contract_service.py:8` (`create_contract`), absent de `billing_service.py` ;
     2. `initial_power_kva` : lu dans `billing_service.py:8` (`compute_invoice_cents`), jamais réécrit après l'initialisation ;
     3. `cached_monthly_total` : lu et écrit uniquement dans `billing_service.py`, jamais invalidé lors de `update_subscribed_power`.
+- Validation complémentaire sur le cas réel Node.js `lab/cas/Adama_traore-puissance-souscrite/projet/` (`T-16`) :
+  - Les motifs `grep` (`initial_`, `\b(rate|price|amount|discount|power|tax|qty)\w*\s*(or|\|\|)\s*[0-9]`, et recherche sur `tariffCache` / `[0]`) repèrent `initialPowerKva` (`billingService.js:13`), `discountRate || DEFAULT_DISCOUNT_RATE` (`billingService.js:14` — le motif `grep` cible `[0-9]` littéral et gagne à être élargi aux identifiants `DEFAULT_*`), `tariffCache` non invalidé (`tariffService.js:17-23`) et `entries[0]` (`billingService.js:37`).
+  - L'examen croisé des modules sépare correctement la copie fautive (`contract.initialPowerKva`) de l'archivage comptable légitime (`invoiceArchive.js:14-15`, `snapshotPowerKva` sur facture déjà émise).
 
 ## Doutes et limites
 

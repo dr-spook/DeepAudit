@@ -1,0 +1,8 @@
+{
+  "name": "energie-facturation-mini",
+  "version": "1.0.0",
+  "description": "Mini-service de gestion de contrats et facturation d'électricité",
+  "scripts": {
+    "test": "node --test"
+  }
+}
