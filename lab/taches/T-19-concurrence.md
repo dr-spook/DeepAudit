@@ -1,7 +1,7 @@
 # T-19 · Concurrence et intégrité des opérations
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-concurrence
 - **Profil** : développeur back-end
