@@ -1,7 +1,7 @@
 # T-28 · Calculs fiables : argent, arrondis, dates, cas limites, états
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-calculs-fiables, B-dr-spook-logique-metier
 - **Profil** : développeur ; la comptabilité ou la facturation aide
