@@ -1,7 +1,7 @@
 # T-02 · Catalogue des bugs silencieux de logique métier
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-logique-metier
 - **Profil** : développeur ; avoir déjà chassé ce genre de bug aide
