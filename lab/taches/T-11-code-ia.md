@@ -1,6 +1,6 @@
 # T-11 · Défauts typiques du code généré par IA
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : dr-spook
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-deux-moments, B-dr-spook-logique-metier
