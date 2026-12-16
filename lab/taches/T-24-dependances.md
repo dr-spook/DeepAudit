@@ -1,6 +1,6 @@
 # T-24 · Audit des dépendances
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : dr-spook
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-dependances
