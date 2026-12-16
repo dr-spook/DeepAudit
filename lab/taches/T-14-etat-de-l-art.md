@@ -1,6 +1,6 @@
 # T-14 · Ce qui existe déjà pour auditer du code
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : dr-spook
 - **Priorité** : haute
 - **Besoins liés** : tous
