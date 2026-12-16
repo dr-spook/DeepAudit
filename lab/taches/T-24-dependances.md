@@ -1,7 +1,7 @@
 # T-24 · Audit des dépendances
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : pris
+- **Preneur** : dr-spook
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-dependances
 - **Profil** : débutant ok

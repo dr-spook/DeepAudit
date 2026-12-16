@@ -1,7 +1,7 @@
 # T-21 · Contrats entre front, back et API externes
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : pris
+- **Preneur** : dr-spook
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-contrats-api
 - **Profil** : développeur full-stack

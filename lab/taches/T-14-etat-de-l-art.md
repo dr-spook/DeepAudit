@@ -1,7 +1,7 @@
 # T-14 · Ce qui existe déjà pour auditer du code
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : pris
+- **Preneur** : dr-spook
 - **Priorité** : haute
 - **Besoins liés** : tous
 - **Profil** : débutant ok
