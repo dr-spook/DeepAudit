@@ -1,6 +1,6 @@
 # T-05 · Reconnaître la stack d'un projet
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : FranckAlain00
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-universel
