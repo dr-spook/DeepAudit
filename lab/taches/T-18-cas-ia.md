@@ -1,6 +1,6 @@
 # T-18 · Cas de test : un projet écrit par une IA
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : dr-spook
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-deux-moments
