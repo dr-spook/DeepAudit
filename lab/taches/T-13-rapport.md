@@ -1,6 +1,6 @@
 # T-13 · Le format d'un bon rapport d'audit
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : FranckAlain00
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-rapport
