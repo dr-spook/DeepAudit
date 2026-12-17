@@ -1,6 +1,6 @@
 # T-20 · Cohérence entre modèles, migrations, base et front
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : dr-spook
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-coherence-donnees
