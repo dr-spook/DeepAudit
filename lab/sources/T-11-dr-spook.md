@@ -93,7 +93,7 @@ Pour chaque défaut : un exemple, la recette, ce que les outils trouvent réelle
 - **Recette** :
   - (1) chercher `assert True`, `is not None` en fin d'assertion, `assert <variable>` seul, `assert mock.*.called`, `skip`, `xfail`, `it.skip`, `xit(`, `test.todo` ;
   - (2) compter, par test, les mocks par rapport aux assertions sur des valeurs ;
-  - (3) **le test par mutation**, qui est la preuve la plus forte : casser une fonction (par exemple `return "CASSE"`) et voir si un test échoue. Outils : mutmut ou cosmic-ray en Python (⚠️ mutmut 3 n'est pas pris en charge nativement sous Windows), Stryker en JS/TS, PIT en Java. Sans outil, DeepAudit peut le faire à la main sur les **fonctions critiques** (calculs, facturation), avec l'accord de l'utilisateur (T-31).
+  - (3) **le test par mutation**, qui est la preuve la plus forte : casser une fonction (par exemple `return "CASSE"`) et voir si un test échoue. Outils : mutmut ou cosmic-ray en Python (mutmut 3.10 fonctionne aussi sous Windows, plus lentement ; voir T-25), Stryker en JS/TS, PIT en Java. Sans outil, DeepAudit peut le faire à la main sur les **fonctions critiques** (calculs, facturation), avec l'accord de l'utilisateur (T-31).
 - **Test** : ✅ la recette (1) trouve les 5 tests creux. **Mutation : 3 fonctions cassées sur 5 laissent les tests verts** (`total_ttc`, `tarif_client`, `relancer_impayes`).
 - **Sources** :
   - **Ouédraogo et al., TOSEM 2026** [Revue] : sur 20 505 suites de tests générées par LLM, les smells « Assertion Roulette » et « Magic Number Test » reviennent systématiquement. Détecteurs : TsDetect, JNose.

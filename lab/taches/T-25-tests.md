@@ -1,6 +1,6 @@
 # T-25 · Évaluer la qualité réelle des tests
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : dr-spook
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-tests
