@@ -1,7 +1,7 @@
 # T-25 · Évaluer la qualité réelle des tests
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : pris
+- **Preneur** : dr-spook
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-tests
 - **Profil** : développeur
