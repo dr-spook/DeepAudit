@@ -1,7 +1,7 @@
 # T-31 · Prouver en exécutant, sans risque
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : pris
+- **Preneur** : FranckAlain00
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-preuves-confiance
 - **Profil** : connaître Docker ou les environnements virtuels aide

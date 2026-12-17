@@ -1,7 +1,7 @@
 # T-04 · Erreurs de structure, de syntaxe et de configuration
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : pris
+- **Preneur** : FranckAlain00
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-structure-syntaxe, B-dr-spook-universel
 - **Profil** : débutant ok

@@ -1,7 +1,7 @@
 # T-29 · Verdict de livraison et audit de suivi
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : pris
+- **Preneur** : FranckAlain00
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-verdict, B-dr-spook-audit-suivi
 - **Profil** : débutant ok

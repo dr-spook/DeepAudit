@@ -1,7 +1,7 @@
 # T-05 · Reconnaître la stack d'un projet
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : pris
+- **Preneur** : FranckAlain00
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-universel
 - **Profil** : débutant ok
