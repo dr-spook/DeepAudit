@@ -1,6 +1,6 @@
 # T-31 · Prouver en exécutant, sans risque
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : FranckAlain00
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-preuves-confiance
