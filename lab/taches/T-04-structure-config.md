@@ -1,6 +1,6 @@
 # T-04 · Erreurs de structure, de syntaxe et de configuration
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : FranckAlain00
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-structure-syntaxe, B-dr-spook-universel
