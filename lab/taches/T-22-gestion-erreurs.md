@@ -1,7 +1,7 @@
 # T-22 · Erreurs avalées et appels sans filet
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : pris
+- **Preneur** : dr-spook
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-gestion-erreurs
 - **Profil** : développeur
