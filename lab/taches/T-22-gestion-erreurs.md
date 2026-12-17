@@ -1,6 +1,6 @@
 # T-22 · Erreurs avalées et appels sans filet
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : dr-spook
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-gestion-erreurs
