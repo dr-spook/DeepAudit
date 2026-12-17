@@ -1,6 +1,6 @@
 # T-27 · Prêt à livrer : installer et lancer depuis zéro
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : dr-spook
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-pret-a-livrer
