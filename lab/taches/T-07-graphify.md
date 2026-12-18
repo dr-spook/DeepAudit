@@ -1,7 +1,7 @@
 # T-07 · Graphify : vérifier qu'il existe et ce qu'il fait vraiment
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-outils-optionnels
 - **Profil** : savoir installer un outil en ligne de commande
