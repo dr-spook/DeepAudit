@@ -1,7 +1,7 @@
 # T-06 · Auditer un projet plus grand que le contexte
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-universel, B-dr-spook-outils-optionnels
 - **Profil** : avoir utilisé un agent de code sur un gros dépôt aide
