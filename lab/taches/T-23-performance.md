@@ -1,7 +1,7 @@
 # T-23 · Problèmes de performance qui cassent à l'échelle
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-performance
 - **Profil** : développeur
