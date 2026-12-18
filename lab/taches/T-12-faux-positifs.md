@@ -1,7 +1,7 @@
 # T-12 · Prouver une anomalie et éviter les faux positifs
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-rapport
 - **Profil** : développeur expérimenté de préférence
