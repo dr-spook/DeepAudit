@@ -1,7 +1,7 @@
 # T-03 · Détecter le code mort, par écosystème
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-code-mort, B-dr-spook-universel
 - **Profil** : connaître un écosystème suffit, plusieurs personnes peuvent compléter
