@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>TicketMini — Tableau des interventions</title>
+</head>
+<body>
+  <header>
+    <h1>TicketMini</h1>
+    <nav>
+      <a href="/">Tableau</a>
+      <a href="/rapports.html">Rapports mensuels</a>
+    </nav>
+  </header>
+  <main>
+    <div class="summary-panel">
+      <p>Suivi des tickets ouverts.<br>Les urgences notifient l'astreinte.</p>
+      <hr>
+    <form id="ticket-form">
+      <label for="title">Nouveau ticket</label>
+      <input id="title" name="title" type="text" required>
+      <button type="submit">Créer</button>
+    </form>
+    <ul id="ticket-list"></ul>
+  </main>
+  <script src="/js/tickets-board.js"></script>
+</body>
+</html>

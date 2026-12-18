@@ -1,7 +1,7 @@
 # T-17 · Cas de test : code mort et structure dans une app web
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : fait
+- **Preneur** : Adama_traore
 - **Priorité** : haute
 - **Besoins liés** : B-dr-spook-code-mort, B-dr-spook-structure-syntaxe
 - **Profil** : connaître JS ou PHP aide

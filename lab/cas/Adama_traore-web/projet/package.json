@@ -1,0 +1,13 @@
+{
+  "name": "ticketmini-web",
+  "version": "1.0.0",
+  "description": "Mini application web Express de gestion de tickets d'intervention",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
