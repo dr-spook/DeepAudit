@@ -19,6 +19,7 @@
     - eslint-plugin-jsx-a11y, README : https://raw.githubusercontent.com/jsx-eslint/eslint-plugin-jsx-a11y/main/README.md
     - eslint-plugin-vuejs-accessibility, README : https://raw.githubusercontent.com/vue-a11y/eslint-plugin-vuejs-accessibility/main/README.md
     - eslint-plugin-i18next, README : https://raw.githubusercontent.com/edvardchen/eslint-plugin-i18next/main/README.md
+    - eslint-plugin-i18next, règle `no-literal-string` et ses modes : https://raw.githubusercontent.com/edvardchen/eslint-plugin-i18next/main/docs/rules/no-literal-string.md
     - html-validate, README : https://raw.githubusercontent.com/html-validate/html-validate/master/README.md
   - Versions et licences : registre npm, `https://registry.npmjs.org/<paquet>/latest` pour chaque paquet cité.
 
@@ -66,7 +67,7 @@ Tous les niveaux et seuils viennent du texte de WCAG 2.2.
 | Outil | Version testée | Licence | Navigateur requis | Ce qu'il fait | Commande |
 |---|---|---|---|---|---|
 | **axe-core** | 4.14.1 | MPL-2.0 | oui | Le moteur de règles. Marque « à revoir » ce dont il n'est pas sûr | `axe <url> --tags wcag2a,wcag2aa,wcag22aa --exit` avec `@axe-core/cli` (📄 non lancé, il demande un pilote de navigateur à installer) |
-| **Lighthouse** | 12.8.2 | Apache-2.0 | oui (Chrome installé) | Une note sur 100 et la liste des contrôles en échec. S'appuie sur axe | `lighthouse <url> --only-categories=accessibility --output=json --output-path=./lh.json --quiet --chrome-flags="--headless"` |
+| **Lighthouse** | 12.8.2 | Apache-2.0 | oui (Chrome installé) | Une note sur 100 et la liste des contrôles en échec. S'appuie sur axe-core (dépendance de son `package.json`) | `lighthouse <url> --only-categories=accessibility --output=json --output-path=./lh.json --quiet --chrome-flags="--headless"` |
 | **Pa11y** | 10.0.0 | LGPL-3.0-only | oui | Deux moteurs au choix : HTML_CodeSniffer (par défaut) et axe. Sort avec le code 2 s'il trouve des erreurs | `pa11y --runner htmlcs --runner axe --standard WCAG2AA --reporter json <url>` |
 | **html-validate** | 10.9.0 | MIT | **non** | Lit le fichier HTML sans le charger | `html-validate fichier.html` |
 | **eslint-plugin-jsx-a11y** | 6.10.2 | MIT | **non** | Lit le JSX (React). Son README précise qu'il ne voit que le code statique et conseille de le compléter par axe | `eslint src` avec la configuration `recommended` |
@@ -124,7 +125,7 @@ Trois pièges d'utilisation, vus pendant le test :
 **ESLint sur le composant React** (ESLint 9.39.5, configuration `recommended` de jsx-a11y + `i18next/no-literal-string`) : 8 signalements.
 
 - Vus : image sans `alt` ; `<div onClick>` (2 règles : `click-events-have-key-events` et `no-static-element-interactions`) ; lien utilisé comme bouton (`anchor-is-valid`) ; 4 textes en dur.
-- **Non vus** : le champ e-mail sans libellé (la règle `control-has-associated-label` existe mais n'est pas dans `recommended`) ; le texte en dur du `placeholder` et de l'`aria-label` (réglage par défaut du plugin : seul le texte entre balises est signalé).
+- **Non vus** : le champ e-mail sans libellé (la règle `control-has-associated-label` existe mais n'est pas dans `recommended`) ; le texte en dur du `placeholder` et de l'`aria-label` (mode par défaut `jsx-text-only` : seul le texte entre balises est signalé ; le mode `jsx-only` vérifie aussi les attributs, d'après la doc de la règle, non lancé ici).
 - Aucun faux positif sur `alt=""`.
 
 **Les recettes de lecture**, lancées avec `grep` sur les trois fichiers :

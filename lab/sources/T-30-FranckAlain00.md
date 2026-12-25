@@ -8,6 +8,7 @@
   - Documents d'architecture légers :
     - C4 model, page d'accueil : https://c4model.com/
     - C4 model, les quatre niveaux : https://c4model.com/abstractions
+    - C4 model, les diagrammes (c'est cette page qui dit que deux niveaux suffisent) : https://c4model.com/diagrams
     - Michael Nygard, « Documenting Architecture Decisions » (15 novembre 2011), l'article qui définit les ADR : https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions
     - arc42, vue d'ensemble du modèle en 12 sections : https://arc42.org/overview
     - Alex Kladov (matklad), « ARCHITECTURE.md » (6 février 2021) : https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html
