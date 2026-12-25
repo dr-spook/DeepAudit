@@ -1,7 +1,7 @@
 # T-08 · Ponytail : vérifier ce que c'est et ce qu'on en garde
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : pris
+- **Preneur** : FranckAlain00
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-correctifs-minimaux
 - **Profil** : débutant ok

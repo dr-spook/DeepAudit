@@ -1,7 +1,7 @@
 # T-26 · Front : états d'erreur, chargement, accessibilité
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : pris
+- **Preneur** : FranckAlain00
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-front-accessibilite
 - **Profil** : développeur front

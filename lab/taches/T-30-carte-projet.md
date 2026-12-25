@@ -1,7 +1,7 @@
 # T-30 · Carte du projet pour une reprise de code
 
-- **Statut** : libre
-- **Preneur** : —
+- **Statut** : pris
+- **Preneur** : FranckAlain00
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-mode-reprise
 - **Profil** : développeur ayant déjà repris un projet
