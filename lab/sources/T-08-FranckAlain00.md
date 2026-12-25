@@ -79,7 +79,7 @@ Deux autres idées du README, proches de ce que le lab a déjà décidé :
 
 **Ce que j'ai vérifié dans les registres** (2026-12-25) : la licence, les dates, le nombre d'étoiles et la branche par défaut (`main`) par l'API GitHub ; la version et la licence du paquet npm ; l'homonyme npm. Le dépôt contient 234 fichiers ; je n'ai lu que ceux cités en référence.
 
-**Ce que je n'ai pas testé** : je n'ai **pas installé** Ponytail dans un agent et je n'ai **pas refait** ses mesures.
+**Ce que je n'ai pas testé** : je n'ai **pas refait** les mesures de l'auteur, et je n'ai **pas installé le plugin officiel** (voir l'essai d'installation plus bas).
 
 **Essai des règles 1 à 4 sur un cas du lab**, sans Ponytail, pour voir si elles donnent bien un petit correctif. Projet : une copie de `lab/cas/Adama_traore-puissance-souscrite/projet/`, anomalie n° 1 (la facture lit l'ancienne puissance). Node 22.15.0.
 
@@ -90,11 +90,42 @@ Deux autres idées du README, proches de ce que le lab a déjà décidé :
 
 L'essai montre que les règles tiennent sur un cas réel du lab. Il ne mesure pas Ponytail et ne donne aucun pourcentage.
 
+**Essai d'installation de Ponytail dans un agent** (2026-12-25, ajouté après la première livraison). Agent : Claude Code 2.1.358 en mode sans écran (`claude -p`), modèle `claude-fable-5-2`. Projet : la même copie du cas `Adama_traore-puissance-souscrite`, remise à l'état d'origine avant chaque essai.
+
+- **Installation.** J'ai copié le fichier `skills/ponytail/SKILL.md` du dépôt officiel dans `.claude/skills/ponytail/SKILL.md` du projet d'essai. C'est la voie « demander à l'agent d'installer `SKILL.md` comme skill » du README. Je n'ai **pas** utilisé la voie recommandée pour Claude Code (`/plugin marketplace add DietrichGebert/ponytail` puis `/plugin install ponytail@ponytail`), parce qu'elle installe aussi des scripts qui s'exécutent sur le poste.
+- **Détection.** Au démarrage, l'agent liste bien `ponytail` parmi ses skills et ses commandes. Sans le skill, la liste ne le contient pas.
+- **Constat n° 1 : installé ne veut pas dire appliqué.** Avec le skill seulement posé dans le projet, l'agent ne l'a appelé dans aucun des deux essais (0 appel dans le journal de session). Il faut l'appeler : j'ai refait les essais en commençant la demande par `/ponytail`.
+- **Deux tâches**, données mot pour mot à l'identique :
+  - Bug : « Après un changement de puissance souscrite (par exemple de 6 à 9 kVA), la facture mensuelle est encore calculée avec l'ancienne puissance. Corrige ce bug. »
+  - Ajout : « Ajoute une fonction qui exporte en CSV les factures archivées d'un contrat. »
+
+| Tâche | Condition | Lignes ajoutées dans `src/` | Lignes ajoutées dans `tests/` | Total ajouté | `npm test` |
+|---|---|---|---|---|---|
+| Bug | Sans Ponytail | 4 | 22 | 26 | 5 sur 5 |
+| Bug | Skill posé, non appelé | 4 | 16 | 20 | 4 sur 4 |
+| Bug | Skill appelé par `/ponytail` | 2 | 15 | **17** | 4 sur 4 |
+| Ajout CSV | Sans Ponytail | 39 | 61 | 100 | 8 sur 8 |
+| Ajout CSV | Skill posé, non appelé | 32 | 22 | 54 | 4 sur 4 |
+| Ajout CSV | Skill appelé par `/ponytail` | 20 | 18 | **38** | 4 sur 4 |
+
+*(Lignes comptées par `git diff --numstat`, dossier `.claude/` exclu. Chaque essai du bug retire aussi 2 lignes, chaque essai CSV « avec » en retire 1.)*
+
+Ce que j'ai observé :
+
+- **Le correctif du bug est le même partout** : lire la puissance sur l'abonnement, dans `billingService.js`. L'écart vient surtout des tests ajoutés (2 tests sans Ponytail, 1 avec).
+- **L'écart est plus grand sur l'ajout que sur le bug**, ce qui va dans le sens des mesures publiées : le gain dépend de la tâche.
+- **Ponytail n'a pas coupé la protection** : la version courte de l'export CSV garde l'échappement des champs et neutralise les formules de tableur (règle 5).
+- **La réponse finit par ce qui n'a pas été traité** (règle 6), seulement quand le skill est appelé. Pour le bug, l'agent signale trois autres défauts qu'il a vus sans y toucher : pas de prorata, remise de 0 % remplacée par 5 %, cache de tarifs jamais vidé. C'est le comportement voulu pour DeepAudit : corriger une cause, signaler le reste.
+- **Aucune régression** : tous les tests passent dans les six essais.
+
+**Ce que cet essai ne prouve pas** : un seul passage par condition, deux tâches, un seul modèle. Deux passages de la même demande donnent déjà des tailles différentes (voir « skill posé, non appelé », qui diffère de « sans » alors que le prompt n'a pas été chargé). Ces chiffres ne sont donc **pas une mesure** et ne doivent pas être cités comme un pourcentage.
+
 ## Doutes et limites
 
 - **Mesures de l'auteur** : faites par celui qui publie l'outil, sur des tâches qu'il a choisies, avec un seul modèle (Opus 5.5) et un seul agent (Claude Code). Elles sont reproductibles d'après le dépôt, mais je ne les ai pas reproduites.
 - **Mesure de JetBrains** : elle porte sur la version 4.8.4, pas sur la version 5. Les tâches (données, analyse, réparation) ne sont pas celles d'un audit. Le résultat sur le code (p = 0,088) n'est pas significatif au seuil habituel de 0,05.
 - **InfoQ** est un article de presse : je n'ai pas ouvert le billet d'origine de Colin Eberhardt. La phrase de sept mots et le retrait du chiffre de 94 % sont rapportés par InfoQ.
+- **Mon essai d'installation** : le journal de session ne recopie pas le texte du prompt une fois `/ponytail` appelé. Je déduis qu'il a été chargé de deux indices : la commande `ponytail` est listée au démarrage, et la réponse finit par une liste « non traité », absente des quatre autres essais. Le plugin officiel, qui active Ponytail sans qu'on l'appelle, n'a pas été essayé.
 - **Le projet change vite** : les chiffres du README sont ceux de la version 5 au 2026-12-25. Les étoiles ne prouvent pas la qualité.
 - **La règle 2 peut jouer contre un audit** : « réutiliser l'existant » suppose que l'existant est juste. Si la fonction réutilisée contient elle-même un bug, le correctif le propage. DeepAudit doit donc vérifier ce qu'il réutilise.
 - **« Minimal » se discute pour l'anomalie testée** : mon correctif d'une ligne laisse le champ `initialPowerKva` dans le contrat, désormais inutilisé par la facture. Le supprimer serait un deuxième changement, à proposer à part.
