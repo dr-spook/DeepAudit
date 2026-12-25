@@ -1,6 +1,6 @@
 # T-08 · Ponytail : vérifier ce que c'est et ce qu'on en garde
 
-- **Statut** : pris
+- **Statut** : fait
 - **Preneur** : FranckAlain00
 - **Priorité** : normale
 - **Besoins liés** : B-dr-spook-correctifs-minimaux
